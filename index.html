@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>校园防诈小卫士</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#1E88E5',
+                        light: '#FFF8F0',
+                        dark: '#2D3748',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .card-hover { transition: all 0.3s ease; }
+            .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+            .tap-highlight { -webkit-tap-highlight-color: transparent; }
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen font-sans text-dark overflow-x-hidden tap-highlight">
+    <!-- 首页 -->
+    <div id="home" class="block">
+        <div class="relative h-screen flex flex-col items-center justify-center px-4">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-secondary/10 to-primary/10 -z-10"></div>
+            <!-- 卡通形象 -->
+            <div class="w-32 h-32 mb-6 animate-bounce-slow">
+                <img src="https://picsum.photos/seed/antiscam/200/200" alt="防诈小卫士信小安" class="w-full h-full object-cover rounded-full border-4 border-primary" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY2YjM1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+5b2T5YmN6ICFPC90ZXh0Pjwvc3ZnPg=='">
+            </div>
+            <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-primary text-center mb-4 text-shadow">
+                校园防诈小卫士
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.2rem)] text-center mb-10 max-w-md">
+                拆解真实诈骗案例，守护你的钱包安全
+            </p>
+            <!-- 入口按钮 -->
+            <div class="flex flex-col gap-4 w-full max-w-sm">
+                <button onclick="showPage('game')" class="bg-primary text-white py-3 px-6 rounded-full text-lg font-medium shadow-lg hover:bg-primary/90 active:scale-95 transition-all card-hover">
+                    情景闯关
+                </button>
+                <button onclick="showPage('quiz')" class="bg-secondary text-white py-3 px-6 rounded-full text-lg font-medium shadow-lg hover:bg-secondary/90 active:scale-95 transition-all card-hover">
+                    知识问答
+                </button>
+                <button onclick="showPage('cases')" class="bg-dark text-white py-3 px-6 rounded-full text-lg font-medium shadow-lg hover:bg-dark/90 active:scale-95 transition-all card-hover">
+                    真实案例库
+                </button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 情景闯关页 -->
+    <div id="game" class="hidden">
+        <div class="p-4">
+            <div class="flex items-center mb-6">
+                <button onclick="showPage('home')" class="text-secondary text-xl mr-4 p-2">←</button>
+                <h2 class="text-[clamp(1.5rem,4vw,2rem)] font-bold text-primary">情景闯关：拆穿诈骗陷阱</h2>
+            </div>
+            <!-- 关卡进度 -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+                <div id="progress" class="bg-primary h-2.5 rounded-full transition-all duration-500" style="width: 20%"></div>
+            </div>
+            <!-- 关卡内容 -->
+            <div id="level1" class="block">
+                <div class="bg-white rounded-2xl p-5 shadow-lg mb-6">
+                    <h3 class="text-xl font-bold mb-3 text-secondary">关卡1：游戏代练陷阱</h3>
+                    <p class="mb-4">你收到B站私信："王者代练接单，点链接注册就能接！"注册后对方说"账号被封，交2000解冻费才能用"，你会？</p>
+                    <div class="flex flex-col gap-3">
+                        <button onclick="checkAnswer(1, false, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            赶紧转2000，想接单赚钱
+                        </button>
+                        <button onclick="checkAnswer(1, false, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            点对方发的新链接"解封"
+                        </button>
+                        <button onclick="checkAnswer(1, true, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            不转！正规代练不私收解冻费，举报对方
+                        </button>
+                    </div>
+                </div>
+                <!-- 提示卡片 -->
+                <div class="bg-primary/10 rounded-xl p-4 text-sm">
+                    <p class="font-medium">小提示：源自真实案例（案例1），陌生链接别点，私转都是诈骗！</p>
+                </div>
+            </div>
+
+            <div id="level2" class="hidden">
+                <div class="bg-white rounded-2xl p-5 shadow-lg mb-6">
+                    <h3 class="text-xl font-bold mb-3 text-secondary">关卡2：刷单返利套路</h3>
+                    <p class="mb-4">你用"约炮软件"，客服说"完成刷单才能用功能"，先转100返120，再转5000说"操作错了，补3000修复才能提现"，你会？</p>
+                    <div class="flex flex-col gap-3">
+                        <button onclick="checkAnswer(2, false, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            补3000，想拿回5000
+                        </button>
+                        <button onclick="checkAnswer(2, true, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            停止转账！刷单+约炮都是违法的
+                        </button>
+                        <button onclick="checkAnswer(2, false, this)" class="border-2 border-gray-300 rounded-xl py-3 px-4 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">
+                            再转一点试试，说不定能提现
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-primary/10 rounded-xl p-4 text-sm">
+                    <p class="font-medium">小提示：源自真实案例（案例5），小额返现是诱饵，大额必套牢！</p>
+                </div>
+            </div>
+
+            <!-- 闯关结果弹窗 -->
+            <div id="result" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+                <div class="bg-white rounded-2xl p-6 max-w-sm w-4/5 text-center">
+                    <div id="resultIcon" class="w-16 h-16 mx-auto mb-4"></div>
+                    <h3 id="resultTitle" class="text-xl font-bold mb-2"></h3>
+                    <p id="resultDesc" class="mb-6"></p>
+                    <button id="resultBtn" class="bg-primary text-white py-2 px-6 rounded-full active:scale-95 transition-all" onclick="closeResult()"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 知识问答页 -->
+    <div id="quiz" class="hidden">
+        <div class="p-4">
+            <div class="flex items-center mb-6">
+                <button onclick="showPage('home')" class="text-secondary text-xl mr-4 p-2">←</button>
+                <h2 class="text-[clamp(1.5rem,4vw,2rem)] font-bold text-primary">防诈知识问答</h2>
+            </div>
+            <!-- 得分 -->
+            <div class="text-center mb-8">
+                <p class="text-lg mb-2">当前得分：<span id="score" class="text-primary font-bold">0</span>/100</p>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mx-auto max-w-md">
+                    <div id="scoreBar" class="bg-secondary h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <!-- 题目 -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl p-5 shadow-lg">
+                    <p class="font-medium mb-3">1. 在咸鱼卖游戏号，对方让加"私人客服"交保证金，该怎么做？</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="quizAnswer(1, false, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">交保证金，快点成交</button>
+                        <button onclick="quizAnswer(1, true, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">拒绝！走咸鱼官方渠道，私加客服是诈骗</button>
+                    </div>
+                    <div id="explanation1" class="hidden mt-3 p-3 bg-gray-100 rounded-lg text-sm">
+                        <p class="font-medium text-red-600">错误选择讲解：</p>
+                        <p>咸鱼等平台交易需通过官方渠道沟通，切勿脱离平台添加"私人客服"。平台交易不存在"保证金""提现费"等额外费用，索要费用即诈骗。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-lg">
+                    <p class="font-medium mb-3">2. 下载"国家反诈中心APP"后，最重要的是？</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="quizAnswer(2, true, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">开启预警，看防诈知识</button>
+                        <button onclick="quizAnswer(2, false, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">只挂着，不看预警</button>
+                    </div>
+                    <div id="explanation2" class="hidden mt-3 p-3 bg-gray-100 rounded-lg text-sm">
+                        <p class="font-medium text-red-600">错误选择讲解：</p>
+                        <p>下载"国家反诈中心APP"后，必须开启来电预警功能，并主动学习防诈知识。仅安装不使用，无法起到防范作用。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-lg">
+                    <p class="font-medium mb-3">3. 遇到"低价游戏账号"，要求先转"中介费"，该怎么办？</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="quizAnswer(3, false, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">转中介费，想要低价账号</button>
+                        <button onclick="quizAnswer(3, true, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">不买！二次收费都是诈骗，走官方平台</button>
+                    </div>
+                    <div id="explanation3" class="hidden mt-3 p-3 bg-gray-100 rounded-lg text-sm">
+                        <p class="font-medium text-red-600">错误选择讲解：</p>
+                        <p>低价游戏账号多为诱饵，切勿私下交易，应通过官方账号交易平台操作。交易过程中"二次收费"（中介费、过户费、安全费）均为诈骗手段。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-lg">
+                    <p class="font-medium mb-3">4. 看到"高佣金刷单"广告，对方说先垫付后返佣，该怎么做？</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="quizAnswer(4, false, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">试试看，想赚点零花钱</button>
+                        <button onclick="quizAnswer(4, true, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">拒绝！刷单是违法行为，高佣金是诈骗诱饵</button>
+                    </div>
+                    <div id="explanation4" class="hidden mt-3 p-3 bg-gray-100 rounded-lg text-sm">
+                        <p class="font-medium text-red-600">错误选择讲解：</p>
+                        <p>所有"高佣金刷单"均为诈骗，不存在"先垫付、后返佣"的合法兼职，均属违法行为。一经查实，不仅会遭受经济损失，还会受到校纪处分和公安机关处理。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-lg">
+                    <p class="font-medium mb-3">5. 遇到"约炮软件"诱导刷单，前期小额返现正常，后期大额套牢，该怎么办？</p>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="quizAnswer(5, false, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">继续投入，想拿回本金</button>
+                        <button onclick="quizAnswer(5, true, this)" class="border-2 border-gray-300 rounded-xl py-2 px-3 text-left hover:bg-gray-100 active:bg-gray-200 transition-all">立即停止，保留证据报警，约炮刷单都违法</button>
+                    </div>
+                    <div id="explanation5" class="hidden mt-3 p-3 bg-gray-100 rounded-lg text-sm">
+                        <p class="font-medium text-red-600">错误选择讲解：</p>
+                        <p>"先返现、后大额套牢"是刷单诈骗的典型套路，切勿贪小便宜。网络上"约炮软件"多为诈骗工具，约炮和刷单都属违法行为，一经查实将面临校纪处分和公安机关处理。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 真实案例库 -->
+    <div id="cases" class="hidden">
+        <div class="p-4">
+            <div class="flex items-center mb-6">
+                <button onclick="showPage('home')" class="text-secondary text-xl mr-4 p-2">←</button>
+                <h2 class="text-[clamp(1.5rem,4vw,2rem)] font-bold text-primary">真实案例库</h2>
+            </div>
+            <!-- 案例卡片 -->
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-lg card-hover">
+                    <h3 class="font-bold text-secondary mb-1">案例1：游戏代练"解冻费"诈骗</h3>
+                    <p class="text-sm text-dark/70 mb-2">2025.4.23 | 男生宿舍7栋</p>
+                    <p class="text-sm mb-2">某男生通过哔哩哔哩APP收到陌生私信，对方以"王者荣耀代练接单"为诱饵，发送不明链接要求注册账号。随后对方谎称"账号被封无法接单"，需缴纳"解冻费"才能恢复，该男生信以为真，通过扫码向对方转账2000元，转账后发现联系不上对方，才意识到被骗。</p>
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <p class="text-xs font-medium text-red-700">反诈警示：游戏代练需通过正规平台对接，切勿点击陌生链接注册账号；凡是以"账号被封""解冻接单"为由要求转账的，均为诈骗；务必下载"国家反诈中心APP"，及时接收诈骗预警。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-lg card-hover">
+                    <h3 class="font-bold text-secondary mb-1">案例2：游戏账号售卖"保证金"诈骗</h3>
+                    <p class="text-sm text-dark/70 mb-2">2025.4.8 | 男生宿舍7栋</p>
+                    <p class="text-sm mb-2">某男生在咸鱼平台发布"部落冲突游戏账号售卖"信息后，收到陌生用户私聊，对方附带"交易成功截图"，谎称"需平台客服对接才能收款"，并引导其扫码添加"假客服"。随后"假客服"以"账号交易需交保证金"为由，要求缴纳3000元，该男生通过QQ扫码支付后，对方又以"操作失误"要求继续转账，此时才察觉被骗，共计损失3000元。</p>
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <p class="text-xs font-medium text-red-700">反诈警示：咸鱼等平台交易需通过官方渠道沟通，切勿脱离平台添加"私人客服"；平台交易不存在"保证金""提现费"等额外费用，索要费用即诈骗；留存聊天记录、转账凭证，被骗后要第一时间前往学校警务站寻求帮助。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-lg card-hover">
+                    <h3 class="font-bold text-secondary mb-1">案例3：弹窗刷单+交友诱导诈骗</h3>
+                    <p class="text-sm text-dark/70 mb-2">2025.4.4 | 男生宿舍7栋</p>
+                    <p class="text-sm mb-2">某学生浏览网页时，点击弹窗广告下载某刷单软件。随后软件内人员以"同城交友"为幌子，诱导其参与"高佣金刷单"。该学生信以为真，按照对方要求多次转账，累计被骗20000余元。案发后因涉案银行卡号未统计，无法及时止付。</p>
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <p class="text-xs font-medium text-red-700">反诈警示：所有"高佣金刷单"均为诈骗，不存在"先垫付、后返佣"的合法兼职，均属违法行为；警惕"交友诱导刷单"的新型骗局，切勿因情感信任放松警惕；下载"国家反诈中心APP"后，需关注预警信息，主动学习反诈知识。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-lg card-hover">
+                    <h3 class="font-bold text-secondary mb-1">案例4：低价游戏账号"中介费"诈骗</h3>
+                    <p class="text-sm text-dark/70 mb-2">2025.2.25 | 女生宿舍10栋</p>
+                    <p class="text-sm mb-2">某女生浏览哔哩哔哩短视频时，看到某博主发布"第五人格游戏账号低价出售"视频，因价格优惠主动联系博主。对方要求通过支付宝扫码支付"账号费"398元，付款后却以"需交中介费才能过户"为由，再次要求转账，该女生再次付款后，对方仍未提供账号，才发现被骗，累计损失500余元。</p>
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <p class="text-xs font-medium text-red-700">反诈警示：低价游戏账号多为诱饵，切勿私下交易，应通过官方账号交易平台操作；交易过程中"二次收费"（中介费、过户费、安全费）均为诈骗手段；不轻易相信短视频平台非官方账号的交易信息。</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-lg card-hover">
+                    <h3 class="font-bold text-secondary mb-1">案例5：约炮软件诱导刷单诈骗</h3>
+                    <p class="text-sm text-dark/70 mb-2">2025.1.5 | 男生宿舍7栋</p>
+                    <p class="text-sm mb-2">某男生在快手短视频浏览时，接触到某"约炮软件"，注册后"客服"告知"需完成刷单任务才能使用约炮功能"。前期小额刷单时，对方正常返现，诱导该男生放松警惕；后续进行大额刷单时，对方以"操作失误"为由，要求转账"修复费"才能提现，该男生多次转账后仍无法提现，才察觉被骗，共计损失近20000元。案发后发现，该男生已删除大部分交易记录，给案件调查带来困难。</p>
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <p class="text-xs font-medium text-red-700">反诈警示：网络上"约炮软件"多为诈骗工具，切勿下载注册；"先返现、后大额套牢"是刷单诈骗的典型套路，切勿贪小便宜；约炮属违法行为，一经查实将面临校纪处分和公安机关处理；被骗后务必保留聊天记录、转账凭证等证据，切勿删除。</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 防诈知识点卡片 -->
+            <div class="mt-8 bg-secondary/10 rounded-2xl p-4">
+                <h3 class="font-bold text-secondary mb-2">核心防诈知识点</h3>
+                <ul class="list-disc list-inside text-sm space-y-1">
+                    <li>脱离正规平台的私转、二次收费全是诈骗</li>
+                    <li>高佣金刷单/小额返现是陷阱，涉违法</li>
+                    <li>陌生链接不点、不明软件不装，被骗保留证据找警务站</li>
+                    <li>游戏交易需通过官方平台，不私下添加"客服"</li>
+                    <li>约炮软件多为诈骗工具，切勿下载注册</li>
+                    <li>务必下载"国家反诈中心APP"，开启预警功能</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面切换
+        function showPage(pageId) {
+            // 修复选择器问题
+            const pages = ['home', 'game', 'quiz', 'cases'];
+            pages.forEach(id => {
+                const page = document.getElementById(id);
+                if (id === pageId) {
+                    page.classList.remove('hidden');
+                    page.classList.add('block');
+                } else {
+                    page.classList.add('hidden');
+                    page.classList.remove('block');
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // 闯关答题逻辑
+        let currentLevel = 1;
+        const maxLevel = 2;
+
+        function checkAnswer(level, isRight, element) {
+            // 禁用所有按钮
+            const buttons = element.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-gray-100', 'active:bg-gray-200');
+            });
+            
+            // 标记正确答案
+            if(isRight) {
+                element.classList.add('bg-green-50', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-50', 'border-red-500');
+                
+                // 显示正确答案
+                buttons.forEach(btn => {
+                    if(btn.onclick && btn.onclick.toString().includes('true')) {
+                        btn.classList.add('bg-green-50', 'border-green-500');
+                    }
+                });
+            }
+            
+            // 显示结果弹窗
+            document.getElementById('resultIcon').innerHTML = isRight ? 
+                '<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center"><span class="text-2xl text-green-500">✅</span></div>' : 
+                '<div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center"><span class="text-2xl text-red-500">❌</span></div>';
+            
+            document.getElementById('resultTitle').textContent = isRight ? '答对了！' : '答错了！';
+            document.getElementById('resultTitle').className = isRight ? 
+                'text-xl font-bold mb-2 text-green-500' : 'text-xl font-bold mb-2 text-red-500';
+            
+            if(level === 1) {
+                document.getElementById('resultDesc').textContent = isRight ? 
+                    '你识破了游戏代练诈骗，记住：私转费用都是坑！' : 
+                    '陌生链接和私转解冻费都是诈骗！正规代练走官方平台。';
+            } else if(level === 2) {
+                document.getElementById('resultDesc').textContent = isRight ? 
+                    '你避开了刷单陷阱，违法的事坚决不做！' : 
+                    '刷单和约炮都是违法的，补钱只会越陷越深！';
+            }
+            
+            document.getElementById('resultBtn').textContent = isRight ? (currentLevel < maxLevel ? '下一关' : '完成闯关') : '再试一次';
+            document.getElementById('result').classList.remove('hidden');
+            
+            // 如果是正确答案且当前关卡未完成，更新进度
+            if(isRight && currentLevel <= maxLevel) {
+                currentLevel++;
+                document.getElementById('progress').style.width = `${currentLevel/maxLevel*100}%`;
+            }
+        }
+
+        function closeResult() {
+            document.getElementById('result').classList.add('hidden');
+            
+            // 如果是正确答案，进入下一关或完成
+            const resultTitle = document.getElementById('resultTitle').textContent;
+            if(resultTitle === '答对了！') {
+                if(currentLevel <= maxLevel) {
+                    // 切换到下一关
+                    if (currentLevel-1 > 0) {
+                        document.getElementById(`level${currentLevel-1}`).classList.add('hidden');
+                    }
+                    if (currentLevel <= maxLevel) {
+                        document.getElementById(`level${currentLevel}`).classList.remove('hidden');
+                    }
+                } else {
+                    // 完成所有关卡，返回首页
+                    showPage('home');
+                    currentLevel = 1;
+                    document.getElementById('progress').style.width = '20%';
+                    // 重置到第一关
+                    document.getElementById('level1').classList.remove('hidden');
+                    document.getElementById('level2').classList.add('hidden');
+                }
+            } else {
+                // 答错了，重置当前关卡
+                const buttons = document.querySelectorAll(`#level${currentLevel} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('bg-green-50', 'border-green-500', 'bg-red-50', 'border-red-500');
+                    btn.classList.add('hover:bg-gray-100', 'active:bg-gray-200');
+                });
+            }
+        }
+
+        // 问答评分逻辑
+        let quizScore = 0;
+        function quizAnswer(questionNum, isRight, element) {
+            // 禁用已答题目选项
+            const buttons = element.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-gray-100', 'active:bg-gray-200');
+            });
+            
+            // 标记正确答案和错误答案
+            if(isRight) {
+                quizScore += 20;
+                if(quizScore > 100) quizScore = 100;
+                element.classList.add('bg-green-50', 'border-green-500');
+            } else {
+                element.classList.add('bg-red-50', 'border-red-500');
+                
+                // 显示正确答案
+                buttons.forEach(btn => {
+                    if(btn.onclick && btn.onclick.toString().includes('true')) {
+                        btn.classList.add('bg-green-50', 'border-green-500');
+                    }
+                });
+                
+                // 显示错误讲解
+                document.getElementById(`explanation${questionNum}`).classList.remove('hidden');
+            }
+            
+            document.getElementById('score').textContent = quizScore;
+            document.getElementById('scoreBar').style.width = `${quizScore}%`;
+        }
+    </script>
+</body>
+</html>
